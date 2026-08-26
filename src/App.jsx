@@ -111,8 +111,10 @@ function ScatterPlot({ points, maxHits, maxDamage }) {
     }));
   }, [points]);
 
-  const xScale = (v) => padding.left + (v / Math.max(maxHits, 1)) * plotWidth;
-  const yScale = (v) => padding.top + plotHeight - (v / Math.max(maxDamage, 1)) * plotHeight;
+  const xDomainMax = Math.max(maxHits, 1) + 0.5;
+  const yDomainMax = Math.max(maxDamage, 1) + 0.5;
+  const xScale = (v) => padding.left + ((v + 0.5) / (xDomainMax + 0.5)) * plotWidth;
+  const yScale = (v) => padding.top + plotHeight - ((v + 0.5) / (yDomainMax + 0.5)) * plotHeight;
 
   const xTicks = [];
   for (let v = 0; v <= maxHits; v++) xTicks.push(v);
