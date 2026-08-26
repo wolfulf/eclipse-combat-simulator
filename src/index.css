@@ -1,0 +1,75 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bg: #f7f7f8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #55565c;
+  --text-muted: #8a8b91;
+  --surface-1: #ffffff;
+  --border: #e4e4e7;
+  --border-strong: #c9c9cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --text-primary: #f1f1f2;
+    --text-secondary: #b6b7bd;
+    --text-muted: #85868c;
+    --surface-1: #212226;
+    --border: #34353a;
+    --border-strong: #4a4b52;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+#root {
+  min-height: 100vh;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+select,
+input[type="range"],
+button {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+select {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0.4rem 0.5rem;
+  font-size: 13px;
+}
+
+button {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--border);
+}
+
+input[type="range"] {
+  accent-color: #378add;
+}
+
+input[type="checkbox"] {
+  accent-color: #378add;
+}
